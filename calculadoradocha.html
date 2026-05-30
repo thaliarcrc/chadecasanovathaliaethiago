@@ -1,0 +1,447 @@
+```html id="xj7wla"
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>🍃 Chá de Casa Nova - Thalia e Thiago</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #edf7ed, #dcefdc);
+    padding:20px;
+    color:#2f4f2f;
+}
+
+.container{
+    max-width:1300px;
+    margin:auto;
+    background:white;
+    border-radius:24px;
+    padding:35px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.08);
+}
+
+.topo{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.topo h1{
+    font-size:42px;
+    color:#3f6b3f;
+}
+
+.topo p{
+    margin-top:10px;
+    color:#6a8f6a;
+    font-size:18px;
+}
+
+.input-area{
+    margin-bottom:30px;
+}
+
+input{
+    width:100%;
+    padding:16px;
+    border-radius:14px;
+    border:1px solid #b7d3b7;
+    margin-top:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:#5e8b5e;
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#486d48;
+}
+
+.categoria{
+    margin-top:35px;
+}
+
+.categoria h2{
+    margin-bottom:20px;
+    color:#4c754c;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+    gap:20px;
+}
+
+.card{
+    background:#f7fbf7;
+    border:2px solid #dbe9db;
+    border-radius:18px;
+    padding:22px;
+}
+
+.card h3{
+    color:#4c754c;
+    margin-bottom:15px;
+}
+
+.item{
+    padding:10px 0;
+    border-bottom:1px solid #e3eee3;
+    line-height:1.5;
+}
+
+.item:last-child{
+    border-bottom:none;
+}
+
+.quantidade{
+    font-weight:bold;
+    color:#355c35;
+}
+
+.check{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid #e3eee3;
+}
+
+.check:last-child{
+    border-bottom:none;
+}
+
+.check input{
+    width:auto;
+    margin-top:4px;
+}
+
+.footer{
+    text-align:center;
+    margin-top:40px;
+    color:#6a8f6a;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="topo">
+        <h1>🍃 Chá de Casa Nova</h1>
+        <p>Thalia e Thiago ✨</p>
+        <p>📅 14/06/2026</p>
+    </div>
+
+    <div class="input-area">
+
+        <label><strong>👥 Quantidade de convidados confirmados</strong></label>
+
+        <input type="number" id="convidados" placeholder="Digite a quantidade de convidados">
+
+        <button onclick="calcular()">
+            🛒 Atualizar Planejamento
+        </button>
+
+    </div>
+
+    <div id="resultado"></div>
+
+    <div class="footer">
+        Planejamento completo do evento 💚
+    </div>
+
+</div>
+
+<script>
+
+function kg(valor){
+    return (valor / 1000).toFixed(2) + " kg";
+}
+
+function litro(valor){
+    return (valor / 1000).toFixed(2) + " L";
+}
+
+function un(valor){
+    return Math.ceil(valor) + " un";
+}
+
+function calcular(){
+
+    const pessoas = Number(document.getElementById("convidados").value);
+
+    if(!pessoas || pessoas <= 0){
+        alert("Digite a quantidade de convidados");
+        return;
+    }
+
+    const resultado = document.getElementById("resultado");
+
+    resultado.innerHTML = `
+
+    <div class="categoria">
+
+        <h2>📋 Quantidades do Cardápio</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>🥪 Mesa de Petiscos</h3>
+
+                <div class="item">Mini sanduíche: <span class="quantidade">${pessoas * 2} unidades</span></div>
+                <div class="item">Mini pastel: <span class="quantidade">${pessoas * 2} unidades</span></div>
+                <div class="item">Torradas: <span class="quantidade">${Math.ceil(pessoas / 20)} pacotes</span></div>
+                <div class="item">Mousse de salame: <span class="quantidade">${kg(pessoas * 80)}</span></div>
+                <div class="item">Taça caprese: <span class="quantidade">${kg(pessoas * 80)}</span></div>
+                <div class="item">Pasta de peito de peru: <span class="quantidade">${kg(pessoas * 80)}</span></div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍝 Mesa de Massas</h3>
+
+                <div class="item">Penne: <span class="quantidade">${kg(pessoas * 200)}</span></div>
+                <div class="item">Molho bolonhesa: <span class="quantidade">${kg(pessoas * 150)}</span></div>
+                <div class="item">Molho branco: <span class="quantidade">${kg(pessoas * 150)}</span></div>
+
+                <div class="item">Azeitona: <span class="quantidade">${kg(pessoas * 20)}</span></div>
+                <div class="item">Calabresa: <span class="quantidade">${kg(pessoas * 30)}</span></div>
+                <div class="item">Bacon: <span class="quantidade">${kg(pessoas * 30)}</span></div>
+                <div class="item">Parmesão: <span class="quantidade">${kg(pessoas * 30)}</span></div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍋 Sobremesa e Bebidas</h3>
+
+                <div class="item">Mousse de limão: <span class="quantidade">${kg(pessoas * 20)}</span></div>
+
+                <div class="item">Refrigerante: <span class="quantidade">${litro(pessoas * 200)}</span></div>
+
+                <div class="item">Suco: <span class="quantidade">${litro(pessoas * 150)}</span></div>
+
+                <div class="item">Água: <span class="quantidade">${litro(pessoas * 150)}</span></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="categoria">
+
+        <h2>🛒 Lista Profissional de Compras</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <h3>🥪 Mini Sanduíches</h3>
+
+                <div class="check"><input type="checkbox"> 🍞 Mini pão: ${un((pessoas * 2) / 2)}</div>
+
+                <div class="check"><input type="checkbox"> 🧀 Mussarela: ${kg(pessoas * 35)}</div>
+
+                <div class="check"><input type="checkbox"> 🍗 Peito de peru: ${kg(pessoas * 35)}</div>
+
+                <div class="check"><input type="checkbox"> 🧈 Maionese/Requeijão: ${kg(pessoas * 15)}</div>
+
+                <div class="check"><input type="checkbox"> 🥬 Alface: ${un(pessoas / 15)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🥟 Mini Pastel</h3>
+
+                <div class="check"><input type="checkbox"> 🥟 Massa de pastel: ${kg(pessoas * 40)}</div>
+
+                <div class="check"><input type="checkbox"> 🧀 Queijo: ${kg(pessoas * 25)}</div>
+
+                <div class="check"><input type="checkbox"> 🥩 Carne moída: ${kg(pessoas * 30)}</div>
+
+                <div class="check"><input type="checkbox"> 🧅 Cebola: ${kg(pessoas * 8)}</div>
+
+                <div class="check"><input type="checkbox"> 🛢️ Óleo: ${litro(pessoas * 15)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍅 Taça Caprese</h3>
+
+                <div class="check"><input type="checkbox"> 🍅 Tomate cereja: ${kg(pessoas * 40)}</div>
+
+                <div class="check"><input type="checkbox"> 🧀 Mussarela de búfala: ${kg(pessoas * 30)}</div>
+
+                <div class="check"><input type="checkbox"> 🌿 Manjericão: ${kg(pessoas * 5)}</div>
+
+                <div class="check"><input type="checkbox"> 🫒 Azeite: ${litro(pessoas * 5)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🫒 Mousse de Salame</h3>
+
+                <div class="check"><input type="checkbox"> 🫒 Salame: ${kg(pessoas * 45)}</div>
+
+                <div class="check"><input type="checkbox"> 🥛 Creme de leite: ${kg(pessoas * 20)}</div>
+
+                <div class="check"><input type="checkbox"> 🫒 Azeitona: ${kg(pessoas * 15)}</div>
+
+                <div class="check"><input type="checkbox"> 🧄 Alho: ${kg(pessoas * 3)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🥗 Pasta de Peito de Peru</h3>
+
+                <div class="check"><input type="checkbox"> 🍗 Peito de peru: ${kg(pessoas * 40)}</div>
+
+                <div class="check"><input type="checkbox"> 🥛 Creme de leite/Requeijão: ${kg(pessoas * 20)}</div>
+
+                <div class="check"><input type="checkbox"> 🥕 Cenoura: ${kg(pessoas * 10)}</div>
+
+                <div class="check"><input type="checkbox"> 🌿 Salsinha: ${kg(pessoas * 3)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍝 Molho Bolonhesa</h3>
+
+                <div class="check"><input type="checkbox"> 🥩 Carne moída: ${kg(pessoas * 70)}</div>
+
+                <div class="check"><input type="checkbox"> 🍅 Molho de tomate: ${kg(pessoas * 60)}</div>
+
+                <div class="check"><input type="checkbox"> 🧅 Cebola: ${kg(pessoas * 10)}</div>
+
+                <div class="check"><input type="checkbox"> 🧄 Alho: ${kg(pessoas * 4)}</div>
+
+                <div class="check"><input type="checkbox"> 🌿 Temperos verdes: ${kg(pessoas * 3)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🥛 Molho Branco</h3>
+
+                <div class="check"><input type="checkbox"> 🥛 Leite: ${litro(pessoas * 80)}</div>
+
+                <div class="check"><input type="checkbox"> 🧈 Manteiga: ${kg(pessoas * 10)}</div>
+
+                <div class="check"><input type="checkbox"> 🌾 Farinha de trigo: ${kg(pessoas * 10)}</div>
+
+                <div class="check"><input type="checkbox"> 🥛 Creme de leite: ${kg(pessoas * 20)}</div>
+
+                <div class="check"><input type="checkbox"> 🧂 Noz moscada/temperos</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍝 Complementos das Massas</h3>
+
+                <div class="check"><input type="checkbox"> 🫒 Azeitona: ${kg(pessoas * 20)}</div>
+
+                <div class="check"><input type="checkbox"> 🌭 Calabresa: ${kg(pessoas * 30)}</div>
+
+                <div class="check"><input type="checkbox"> 🥓 Bacon: ${kg(pessoas * 30)}</div>
+
+                <div class="check"><input type="checkbox"> 🧀 Parmesão: ${kg(pessoas * 30)}</div>
+
+                <div class="check"><input type="checkbox"> 🌿 Cheiro verde: ${kg(pessoas * 10)}</div>
+
+                <div class="check"><input type="checkbox"> 🌽 Milho: ${kg(pessoas * 30)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍋 Mousse de Limão</h3>
+
+                <div class="check"><input type="checkbox"> 🍋 Limão: ${un(pessoas * 0.6)}</div>
+
+                <div class="check"><input type="checkbox"> 🥛 Leite condensado: ${un(pessoas / 8)}</div>
+
+                <div class="check"><input type="checkbox"> 🥛 Creme de leite: ${un(pessoas / 8)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🥤 Bebidas</h3>
+
+                <div class="check"><input type="checkbox"> 🥤 Refrigerante 2L: ${un((pessoas * 200) / 2000)}</div>
+
+                <div class="check"><input type="checkbox"> 🧃 Suco 1L: ${un((pessoas * 150) / 1000)}</div>
+
+                <div class="check"><input type="checkbox"> 💧 Água 500ml: ${un((pessoas * 150) / 500)}</div>
+
+                <div class="check"><input type="checkbox"> 🧊 Gelo: ${kg(pessoas * 100)}</div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🍽️ Descartáveis e Apoio</h3>
+
+                <div class="check"><input type="checkbox"> 🍽️ Pratos: ${un(pessoas * 3)}</div>
+
+                <div class="check"><input type="checkbox"> 🥤 Copos: ${un(pessoas * 5)}</div>
+
+                <div class="check"><input type="checkbox"> 🍴 Talheres: ${un(pessoas * 3)}</div>
+
+                <div class="check"><input type="checkbox"> 🧻 Guardanapos: ${un(pessoas * 8)}</div>
+
+                <div class="check"><input type="checkbox"> 🗑️ Sacos de lixo grandes: ${un(pessoas / 15)}</div>
+
+                <div class="check"><input type="checkbox"> 🧽 Papel toalha: ${un(pessoas / 20)}</div>
+
+                <div class="check"><input type="checkbox"> 🧤 Luvas descartáveis</div>
+
+                <div class="check"><input type="checkbox"> 🧴 Detergente</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    `;
+}
+
+</script>
+
+</body>
+</html>
+```
